@@ -2,88 +2,23 @@
 
 @section('content')
 
-<style>
-    body {
-        background: #f6f4ff;
-    }
-
-    .card-modern {
-        background: #ffffff;
-        border-radius: 14px;
-        box-shadow: 0 8px 25px rgba(111, 66, 193, 0.08);
-        padding: 25px;
-    }
-
-    .title {
-        color: #6f42c1;
-        font-weight: 700;
-    }
-
-    .table-modern thead {
-        background: linear-gradient(45deg, #6f42c1, #8e5cf7);
-        color: white;
-    }
-
-    .table-modern th {
-        font-weight: 600;
-        text-align: center;
-    }
-
-    .table-modern td {
-        vertical-align: middle;
-        text-align: center;
-    }
-
-    .table-modern tbody tr {
-        transition: 0.2s;
-    }
-
-    .table-modern tbody tr:hover {
-        background: #f3efff;
-    }
-
-    .badge-custom {
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-size: 12px;
-        font-weight: 600;
-    }
-
-    .badge-tambah {
-        background: #e6ddff;
-        color: #6f42c1;
-    }
-
-    .badge-edit {
-        background: #fff3cd;
-        color: #856404;
-    }
-
-    .badge-hapus {
-        background: #fde2e2;
-        color: #c82333;
-    }
-
-    .badge-default {
-        background: #e2e3e5;
-        color: #383d41;
-    }
-
-    .empty-state {
-        padding: 30px;
-        color: #999;
-    }
-</style>
 
 <div class="container-fluid">
 
     <div class="card-modern">
 
+        <!-- HEADER -->
         <div class="d-flex justify-content-between align-items-center mb-4">
             <h4 class="title">Log Aktivitas Sistem</h4>
+
+            <!-- 🔥 PRINT BUTTON -->
+            <button onclick="printTable()" class="btn-purple">
+                <i class="bi bi-printer"></i>
+            </button>
         </div>
 
-        <div class="table-responsive">
+        <!-- TABLE -->
+        <div class="table-responsive" id="printArea">
             <table class="table table-modern align-middle">
                 <thead>
                     <tr>
@@ -126,7 +61,6 @@
                             </span>
                             @endif
                         </td>
-                      
                     </tr>
 
                     @empty
@@ -144,5 +78,47 @@
     </div>
 
 </div>
+
+<script>
+    function printTable() {
+        let content = document.getElementById('printArea').innerHTML;
+
+        let win = window.open('', '', 'width=900,height=700');
+
+        win.document.write(`
+        <html>
+        <head>
+            <title>Log Aktivitas</title>
+            <style>
+                body { font-family: Arial; }
+
+                table {
+                    width:100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border:1px solid #ddd;
+                    padding:10px;
+                    text-align:center;
+                }
+
+                th {
+                    background:#6f42c1;
+                    color:white;
+                }
+            </style>
+        </head>
+        <body>
+            <h3 style="text-align:center;">Log Aktivitas Sistem</h3>
+            ${content}
+        </body>
+        </html>
+    `);
+
+        win.document.close();
+        win.print();
+    }
+</script>
 
 @endsection

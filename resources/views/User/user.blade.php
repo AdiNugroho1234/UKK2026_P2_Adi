@@ -1,154 +1,182 @@
 @extends('menu/navbar')
 @section('content')
 
-<style>
-    .card-modern {
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
-        padding: 25px;
-    }
-
-    .table-modern thead {
-        background: #6f42c1;
-        color: white;
-    }
-
-    .table-modern th {
-        font-weight: 500;
-        padding: 14px;
-    }
-
-    .table-modern td {
-        padding: 14px;
-        vertical-align: middle;
-    }
-
-    .table-modern tbody tr {
-        transition: 0.2s;
-    }
-
-    .table-modern tbody tr:hover {
-        background: #f5f3ff;
-    }
-
-    .btn-purple {
-        background: #6f42c1;
-        color: white;
-        border: none;
-        padding: 6px 14px;
-        border-radius: 6px;
-        font-size: 14px;
-    }
-
-    .btn-purple:hover {
-        background: #5936a2;
-    }
-
-    .badge-success {
-        background: #e6f9f0;
-        color: #00a65a;
-        padding: 6px 10px;
-        border-radius: 20px;
-        font-size: 12px;
-    }
-
-    .search-box {
-        border-radius: 8px;
-        border: 1px solid #ddd;
-        padding: 8px 12px;
-        width: 250px;
-    }
-</style>
-
 <div class="container-fluid">
 
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 style="color:#6f42c1;font-weight:600">Data User</h4>
+        <a href="{{ route('user.create') }}" class="btn-purple no-print">Tambah User</a>
+    </div>
+
+    <!-- OWNER -->
+    <div class="card-modern">
+        <div class="d-flex justify-content-between mb-2">
+            <h5 style="color:#6f42c1">Owner</h5>
+            <button onclick="printSection('ownerTable')" class="btn-purple no-print">
+                <i class="bi bi-printer"></i>
+            </button>
+        </div>
+
+        <div id="ownerTable">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th class="text-left">Nama</th>
+                        <th class="text-left">Email</th>
+                        <th>Status</th>
+                        <th class="no-print">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($owner as $u)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td class="text-left">{{ $u->name }}</td>
+                        <td class="text-left">{{ $u->email }}</td>
+                        <td>
+                            <span class="badge-status {{ $u->status }}">
+                                {{ ucfirst($u->status) }}
+                            </span>
+                        </td>
+                        <td class="no-print">
+                            <div class="aksi-btn">
+                                <a href="{{ route('user.edit',$u->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                <a href="{{ route('user.delete',$u->id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="5">Data kosong</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div class="card-modern">
+        <div class="d-flex justify-content-between mb-2">
+            <h5 style="color:#6f42c1">Admin</h5>
+            <button onclick="printSection('adminTable')" class="btn-purple no-print">
+                <i class="bi bi-printer"></i>
+            </button>
+        </div>
+
+        <div id="adminTable">
+            <table class="table table-modern">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th class="text-left">Nama</th>
+                        <th class="text-left">Email</th>
+                        <th>Status</th>
+                        <th class="no-print">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($admin as $u)
+                    <tr>
+                        <td>{{ $loop->iteration }}</td>
+                        <td class="text-left">{{ $u->name }}</td>
+                        <td class="text-left">{{ $u->email }}</td>
+                        <td>
+                            <span class="badge-status {{ $u->status }}">
+                                {{ ucfirst($u->status) }}
+                            </span>
+                        </td>
+                        <td class="no-print">
+                            <div class="aksi-btn">
+                                <a href="{{ route('user.edit',$u->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                <a href="{{ route('user.delete',$u->id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="5">Data kosong</td>
+                    </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PETUGAS -->
     <div class="card-modern">
 
         <div class="d-flex justify-content-between align-items-center mb-3">
 
-            <h4 style="color:#6f42c1;font-weight:600">
-                Data User
-            </h4>
+            <!-- KIRI -->
+            <h5 style="color:#6f42c1;margin:0;">Petugas</h5>
 
-            <div>
+            <!-- KANAN (FILTER + PRINT JADI 1 BARIS) -->
+            <div class="d-flex align-items-center gap-2 no-print">
 
+                <label style="margin:0;">Shift:</label>
 
-                <a href="{{ route('user.create') }}" class="btn-purple ms-2">
-                    Tambah User
-                </a>
+                <select id="filterShift" class="form-control" style="width:140px;">
+                    <option value="">Semua</option>
+                    <option value="pagi">Pagi</option>
+                    <option value="siang">Siang</option>
+                    <option value="malam">Malam</option>
+                </select>
+
+                <!-- 🔥 BUTTON PRINT NEMPEL -->
+                <button onclick="printSection('petugasTable')" class="btn-purple">
+                    <i class="bi bi-printer"></i>
+                </button>
 
             </div>
 
         </div>
 
-
-        <div class="table-responsive">
-
+        <div id="petugasTable">
             <table class="table table-modern">
-
                 <thead>
                     <tr>
                         <th>No</th>
-                        <th>Nama</th>
-                        <th>Email</th>
-                        <th>Role</th>
+                        <th class="text-left">Nama</th>
+                        <th class="text-left">Email</th>
+                        <th>Shift</th>
                         <th>Status</th>
-                        <th>Aksi</th>
+                        <th class="no-print">Aksi</th>
                     </tr>
                 </thead>
-
                 <tbody>
-
-                    @foreach($users as $u)
-
-                    <tr>
-
+                    @forelse($petugas as $u)
+                    <tr class="row-data" data-shift="{{ $u->shift }}">
                         <td>{{ $loop->iteration }}</td>
-                        <td>{{ $u->name }}</td>
-                        <td>{{ $u->email }}</td>
-                        <td>{{ $u->role }}</td>
-
+                        <td class="text-left">{{ $u->name }}</td>
+                        <td class="text-left">{{ $u->email }}</td>
+                        <td>{{ ucfirst($u->shift) }}</td>
                         <td>
-
-                            @if($u->status == 'aktif')
-
-                            <span class="badge bg-success">Aktif</span>
-
-                            @else
-
-                            <span class="badge bg-danger">Nonaktif</span>
-
-                            @endif
-
+                            <span class="badge-status {{ $u->status }}">
+                                {{ ucfirst($u->status) }}
+                            </span>
                         </td>
-
-                        <td>
-
-                            <a href="{{ route('user.edit',$u->id) }}"
-                                class="btn btn-warning btn-sm">
-                                Edit
-                            </a>
-
-                            <a href="{{ route('user.delete',$u->id) }}"
-                                class="btn btn-danger btn-sm">
-                                Delete
-                            </a>
-
+                        <td class="no-print">
+                            <div class="aksi-btn">
+                                <a href="{{ route('user.edit',$u->id) }}" class="btn btn-warning btn-sm">Edit</a>
+                                <a href="{{ route('user.delete',$u->id) }}" class="btn btn-danger btn-sm">Delete</a>
+                            </div>
                         </td>
-
                     </tr>
-
-                    @endforeach
-
+                    @empty
+                    <tr>
+                        <td colspan="6">Data kosong</td>
+                    </tr>
+                    @endforelse
                 </tbody>
-
             </table>
-
         </div>
 
     </div>
 
 </div>
+
 
 @endsection

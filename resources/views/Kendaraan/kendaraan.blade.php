@@ -1,96 +1,37 @@
 @extends('menu/navbar')
 
 @section('content')
-<style>
-    .card-modern {
-        background: #ffffff;
-        border-radius: 15px;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
-        padding: 30px;
-    }
 
-    .table-modern thead {
-        background: #6f42c1;
-        color: white;
-        font-weight: 600;
-    }
-
-    .table-modern th,
-    .table-modern td {
-        padding: 15px 12px;
-        vertical-align: middle;
-    }
-
-    .table-modern tbody tr {
-        transition: all 0.2s ease;
-    }
-
-    .table-modern tbody tr:hover {
-        background: #f5f3ff;
-    }
-
-    .badge-type {
-        background: #e0d4f7;
-        color: #6f42c1;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        display: inline-block;
-    }
-
-    .price-box {
-        background: #f4f0ff;
-        color: #6f42c1;
-        padding: 6px 12px;
-        border-radius: 20px;
-        font-weight: 600;
-        font-size: 0.9rem;
-        display: inline-block;
-    }
-
-    .btn-purple {
-        background: #6f42c1;
-        color: white;
-        border: none;
-        padding: 8px 18px;
-        border-radius: 8px;
-        font-weight: 500;
-        transition: 0.2s;
-    }
-
-    .btn-purple:hover {
-        background: #5a35a5;
-        color: white;
-    }
-
-    .action-btn {
-        border-radius: 6px;
-        padding: 6px 14px;
-        font-size: 13px;
-        transition: 0.2s;
-    }
-
-    .action-btn:hover {
-        opacity: 0.85;
-    }
-</style>
 
 <div class="container-fluid">
 
     <div class="card-modern">
 
+
         <div class="d-flex justify-content-between align-items-center mb-4">
+
             <h4 style="color:#6f42c1;font-weight:600">
                 Data Kendaraan
             </h4>
 
-            <a href="{{ route('Kendaraan.form') }}" class="btn-purple">
-                + Tambah Kendaraan
-            </a>
+            <div class="d-flex gap-2">
+
+                <!-- PRINT BUTTON -->
+                <button onclick="printTable()" class="btn-purple">
+                    <i class="bi bi-printer"></i>
+                </button>
+
+                <a href="{{ route('Kendaraan.form') }}" class="btn-purple">
+                    + Tambah
+                </a>
+
+
+            </div>
+
         </div>
 
-        <div class="table-responsive">
+        <!-- TABLE -->
+        <div class="table-responsive" id="printArea">
 
             <table class="table table-modern">
 
@@ -101,7 +42,7 @@
                         <th>Jenis Kendaraan</th>
                         <th>Tarif / Jam</th>
                         <th>Warna</th>
-                        <th>Aksi</th>
+                        <th class="no-print">Aksi</th>
                     </tr>
                 </thead>
 
@@ -110,27 +51,32 @@
                     <tr>
                         <td>{{ $index + 1 }}</td>
 
+                        <td><strong>{{ $item->plat_kendaraan }}</strong></td>
+
                         <td>
-                            <strong>{{ $item->plat_kendaraan }}</strong>
+                            <span class="badge-type">
+                                {{ $item->jenis_kendaraan }}
+                            </span>
                         </td>
+
                         <td>
-                            <span class="badge-type">{{ $item->jenis_kendaraan }}</span>
-                        </td>
-                        <td>
-                            <span class="price-box">Rp {{ number_format($item->tarif_per_jam,0,',','.') }}</span>
+                            <span class="price-box">
+                                Rp {{ number_format($item->tarif_per_jam,0,',','.') }}
+                            </span>
                         </td>
 
                         <td>{{ $item->warna }}</td>
 
-                        <td>
-                            <div class="d-flex gap-2">
+                        <td class="no-print">
+                            <div class="d-flex gap-2 justify-content-center">
                                 <a href="{{ route('Kendaraan.show',$item->id) }}"
                                     class="btn btn-warning action-btn text-white">
                                     Edit
                                 </a>
 
-                                <form action="{{ route('Kendaraan.destroy',$item->id) }}" method="POST"
-                                    onsubmit="return confirm('Yakin ingin menghapus kendaraan ini?')">
+                                <form action="{{ route('Kendaraan.destroy',$item->id) }}"
+                                    method="POST"
+                                    onsubmit="return confirm('Yakin hapus?')">
                                     @csrf
                                     @method('DELETE')
                                     <button class="btn btn-danger action-btn">
@@ -156,4 +102,51 @@
     </div>
 
 </div>
+
+<script>
+    function printTable() {
+        let content = document.getElementById('printArea').innerHTML;
+
+        let win = window.open('', '', 'width=900,height=700');
+
+        win.document.write(`
+        <html>
+        <head>
+            <title>Print Data Kendaraan</title>
+            <style>
+                body { font-family: Arial; }
+
+                table {
+                    width:100%;
+                    border-collapse: collapse;
+                }
+
+                th, td {
+                    border:1px solid #ddd;
+                    padding:10px;
+                    text-align:center;
+                }
+
+                th {
+                    background:#6f42c1;
+                    color:white;
+                }
+
+                .no-print {
+                    display: none !important;
+                }
+            </style>
+        </head>
+        <body>
+            <h3 style="text-align:center;">Data Kendaraan</h3>
+            ${content}
+        </body>
+        </html>
+    `);
+
+        win.document.close();
+        win.print();
+    }
+</script>
+
 @endsection

@@ -15,9 +15,11 @@
     <link rel="shortcut icon" href="assets/images/favicon.ico">
 
     <link href="{{ asset('assets/libs/admin-resources/rwd-table/rwd-table.min.css') }}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
     <link href="{{ asset('assets/css/bootstrap.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/icons.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/app.min.css') }}" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('assets/css/style-custom.css') }}">
 
 </head>
 
@@ -86,6 +88,52 @@
                             <a href="{{ route('Aktivitas.aktivitas') }}" class=" waves-effect">
                                 <i class="mdi mdi-calendar-check"></i>
                                 <span>Log Aktivitas</span>
+                            </a>
+                        </li>
+                        @endif
+
+                        <!-- Menu yg hanya bisa untuk Petugas-->
+                        @if($role == 'petugas')
+
+                        <li>
+                            <a href="{{ route('dashboard') }}" class=" waves-effect">
+                                <i class="mdi mdi-view-dashboard"></i>
+                                <span class="badge rounded-pill bg-primary float-end">2</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('Kendaraan.kendaraan') }}" class=" waves-effect">
+                                <i class="mdi mdi-calendar-check"></i>
+                                <span>Kendaraan</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('Transaksi.transaksi') }}" class=" waves-effect">
+                                <i class="mdi mdi-calendar-check"></i>
+                                <span>Transaksi</span>
+                            </a>
+                        </li>
+
+                        @endif
+
+                        <!-- Menu yg hanya bisa untuk Owner-->
+                        @if($role == 'owner')
+
+                        <li>
+                            <a href="{{ route('dashboard') }}" class=" waves-effect">
+                                <i class="mdi mdi-view-dashboard"></i>
+                                <span class="badge rounded-pill bg-primary float-end">2</span>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="{{ route('Riwayat.riwayat') }}" class=" waves-effect">
+                                <i class="mdi mdi-calendar-check"></i>
+                                <span>Riwayat</span>
                             </a>
                         </li>
                         @endif
@@ -224,6 +272,8 @@
 
     <script src="{{ asset('assets/js/pages/dashboard.init.js') }}"></script>
     <script src="{{ asset('assets/js/app.js') }}"></script>
+    <script src="{{ asset('assets/js/user.js') }}"></script>
+    <script src="{{ asset('assets/js/create.js') }}"></script>
 
 </body>
 

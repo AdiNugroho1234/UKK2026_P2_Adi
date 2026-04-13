@@ -29,12 +29,6 @@ CREATE TABLE `cache` (
 
 /*Data for the table `cache` */
 
-insert  into `cache`(`key`,`value`,`expiration`) values 
-('admin@gmail.com|127.0.0.1','i:1;',1775628262),
-('admin@gmail.com|127.0.0.1:timer','i:1775628262;',1775628262),
-('owner@gmail.com|127.0.0.1','i:3;',1775007739),
-('owner@gmail.com|127.0.0.1:timer','i:1775007739;',1775007739);
-
 /*Table structure for table `cache_locks` */
 
 DROP TABLE IF EXISTS `cache_locks`;
@@ -154,7 +148,7 @@ CREATE TABLE `sessions` (
 /*Data for the table `sessions` */
 
 insert  into `sessions`(`id`,`user_id`,`ip_address`,`user_agent`,`payload`,`last_activity`) values 
-('nVOjCXREBXAoiB7fYlVhXeAa2gPaZLAtPgF9JKsX',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiQWlnSVptYVZ5anJoRG5yY3Nvd1F3VjU4bktpM3FxQWZ4eEpDWlZ5RSI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7fX0=',1775628795);
+('BjYDgDulK2gmp3wpk9SvsecMLQBj670lsJ8ukpdh',NULL,'127.0.0.1','Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36','YTozOntzOjY6Il90b2tlbiI7czo0MDoiYmNtdGtEU1pjZFFack9jc0FEWWpYS2YyZjhnR3duVEdMemY1RGdVdyI7czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjE6Imh0dHA6Ly8xMjcuMC4wLjE6ODAwMCI7fX0=',1776056342);
 
 /*Table structure for table `t_area` */
 
@@ -166,14 +160,12 @@ CREATE TABLE `t_area` (
   `kapasitas` int DEFAULT '0',
   `terisi` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_area` */
 
 insert  into `t_area`(`id`,`nama_area`,`kapasitas`,`terisi`) values 
-(1,'Area A',2,NULL),
-(2,'Area B',30,NULL),
-(3,'Blok C',1,NULL);
+(4,'Area A',2,NULL);
 
 /*Table structure for table `t_kendaraan` */
 
@@ -188,9 +180,15 @@ CREATE TABLE `t_kendaraan` (
   `id_tarif` int DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=47 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=56 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_kendaraan` */
+
+insert  into `t_kendaraan`(`id`,`plat_kendaraan`,`warna`,`status`,`id_user`,`id_tarif`,`created_at`) values 
+(52,'B1234RPM','Hijau','selesai',NULL,11,'2026-04-10 08:52:48'),
+(53,'B1901NON','Hijau','selesai',NULL,11,'2026-04-10 09:33:10'),
+(54,'ftff','Hijau','selesai',NULL,11,'2026-04-10 13:41:16'),
+(55,'B1234RPM','aa',NULL,NULL,11,NULL);
 
 /*Table structure for table `t_log_aktivitas` */
 
@@ -202,9 +200,84 @@ CREATE TABLE `t_log_aktivitas` (
   `aktivitas` varchar(255) DEFAULT NULL,
   `waktu_aktivitas` datetime DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=259 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=505 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_log_aktivitas` */
+
+insert  into `t_log_aktivitas`(`id`,`id_user`,`aktivitas`,`waktu_aktivitas`) values 
+(432,31,'Logout dari sistem','2026-04-12 15:47:51'),
+(433,40,'Login ke sistem','2026-04-12 15:47:56'),
+(434,40,'Logout dari sistem','2026-04-12 15:48:12'),
+(435,31,'Login ke sistem','2026-04-12 15:48:29'),
+(436,31,'Edit user: Admin','2026-04-12 15:48:41'),
+(437,31,'Logout dari sistem','2026-04-12 15:49:21'),
+(438,40,'Login ke sistem','2026-04-12 15:49:28'),
+(439,40,'Logout dari sistem','2026-04-12 15:51:06'),
+(440,31,'Login ke sistem','2026-04-12 15:51:13'),
+(441,31,'Logout dari sistem','2026-04-12 16:15:35'),
+(442,31,'Login ke sistem','2026-04-12 17:15:54'),
+(443,31,'Logout dari sistem','2026-04-12 17:36:09'),
+(444,41,'Login ke sistem','2026-04-12 17:36:17'),
+(445,41,'Masuk: ftff','2026-04-12 17:36:32'),
+(446,41,'Logout dari sistem','2026-04-12 17:43:39'),
+(447,31,'Login ke sistem','2026-04-12 17:43:46'),
+(448,31,'Tambah user: Petugas Malam','2026-04-12 17:46:15'),
+(449,31,'Edit user: Petugas Malam','2026-04-12 17:46:32'),
+(450,31,'Hapus user: Petugas Malam','2026-04-12 17:46:34'),
+(451,31,'Login ke sistem','2026-04-13 05:43:24'),
+(452,31,'Edit user: Petugas','2026-04-13 05:45:12'),
+(453,31,'Logout dari sistem','2026-04-13 05:45:48'),
+(454,31,'Login ke sistem','2026-04-13 05:45:53'),
+(455,31,'Edit user: Petugas','2026-04-13 05:46:00'),
+(456,31,'Logout dari sistem','2026-04-13 05:46:06'),
+(457,41,'Login ke sistem','2026-04-13 05:46:15'),
+(458,41,'Keluar: ftff','2026-04-13 05:46:21'),
+(459,41,'Logout dari sistem','2026-04-13 05:46:38'),
+(460,40,'Login ke sistem','2026-04-13 05:46:44'),
+(461,40,'Logout dari sistem','2026-04-13 05:46:56'),
+(462,31,'Login ke sistem','2026-04-13 05:47:01'),
+(463,31,'Edit user: Petugas','2026-04-13 05:54:02'),
+(464,31,'Edit user: Petugas','2026-04-13 05:54:07'),
+(465,31,'Edit user: Petugas','2026-04-13 05:54:12'),
+(466,31,'Tambah user: Claudia','2026-04-13 05:57:29'),
+(467,31,'Logout dari sistem','2026-04-13 06:01:24'),
+(468,31,'Login ke sistem','2026-04-13 08:32:53'),
+(469,31,'Logout dari sistem','2026-04-13 08:33:07'),
+(470,43,'Login ke sistem','2026-04-13 08:33:22'),
+(471,43,'Logout dari sistem','2026-04-13 08:33:32'),
+(472,31,'Login ke sistem','2026-04-13 08:33:40'),
+(473,31,'Logout dari sistem','2026-04-13 08:39:50'),
+(474,31,'Login ke sistem','2026-04-13 08:44:47'),
+(475,31,'Logout dari sistem','2026-04-13 08:44:58'),
+(476,43,'Login ke sistem','2026-04-13 08:45:12'),
+(477,43,'Keluar: B1901NON','2026-04-13 08:45:18'),
+(478,43,'Logout dari sistem','2026-04-13 08:45:32'),
+(479,40,'Login ke sistem','2026-04-13 08:45:38'),
+(480,40,'Logout dari sistem','2026-04-13 08:46:48'),
+(481,31,'Login ke sistem','2026-04-13 08:46:55'),
+(482,31,'Tambah user: aa','2026-04-13 10:31:57'),
+(483,31,'Edit user: aa','2026-04-13 10:32:32'),
+(484,31,'Edit user: aa','2026-04-13 10:35:06'),
+(485,31,'Tambah user: aa','2026-04-13 11:13:22'),
+(486,31,'Tambah user: aa','2026-04-13 11:16:02'),
+(487,31,'Hapus user: aa','2026-04-13 11:16:10'),
+(488,31,'Tambah user: aa','2026-04-13 11:17:48'),
+(489,31,'Hapus user: aa','2026-04-13 11:19:19'),
+(490,31,'Edit user: aa','2026-04-13 11:20:06'),
+(491,31,'Edit user: aa','2026-04-13 11:20:12'),
+(492,31,'Edit user: Petugas','2026-04-13 11:20:55'),
+(493,31,'Hapus user: Petugas','2026-04-13 11:22:25'),
+(494,31,'Hapus user: aa','2026-04-13 11:22:29'),
+(495,31,'Hapus user: aa','2026-04-13 11:25:13'),
+(496,31,'Hapus user: aa','2026-04-13 11:27:57'),
+(497,31,'Edit user: admin','2026-04-13 11:51:31'),
+(498,31,'Tambah: B1234RPM','2026-04-13 11:55:52'),
+(499,31,'Hapus user: aa','2026-04-13 11:58:16'),
+(500,31,'Hapus user: Claudia','2026-04-13 11:58:30'),
+(501,31,'Edit user: Petugas','2026-04-13 11:58:40'),
+(502,31,'Edit user: Owner','2026-04-13 11:58:49'),
+(503,31,'Edit user: admin','2026-04-13 11:58:58'),
+(504,31,'Logout dari sistem','2026-04-13 11:59:02');
 
 /*Table structure for table `t_riwayat` */
 
@@ -223,13 +296,19 @@ CREATE TABLE `t_riwayat` (
   `uang_dibayar` decimal(15,2) DEFAULT NULL,
   `kembalian` decimal(15,2) DEFAULT NULL,
   `id_user` int DEFAULT NULL,
+  `shift` enum('pagi','siang','malam') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `status_pembayaran` enum('lunas','pending') DEFAULT NULL,
   `metode_pembayaran` enum('midtrans','cash') DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=34 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=42 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_riwayat` */
+
+insert  into `t_riwayat`(`id`,`id_transaksi`,`plat_kendaraan`,`jenis_kendaraan`,`nama_area`,`waktu_masuk`,`waktu_keluar`,`durasi`,`biaya_total`,`uang_dibayar`,`kembalian`,`id_user`,`shift`,`status_pembayaran`,`metode_pembayaran`,`created_at`) values 
+(39,72,'B1234RPM','Motor','Area A','2026-04-10 08:53:00','2026-04-10 08:53:26','0 jam 1 menit',167,167.00,0.00,22,'pagi','lunas','midtrans','2026-04-10 08:54:08'),
+(40,74,'ftff','Motor','Area A','2026-04-12 17:36:32','2026-04-13 05:46:21','12 jam 10 menit',121667,1000000.00,878333.00,41,'siang','lunas','cash','2026-04-13 05:46:29'),
+(41,73,'B1901NON','Motor','Area A','2026-04-10 13:43:50','2026-04-13 08:45:18','67 jam 2 menit',670333,1000000.00,329667.00,33,NULL,'lunas','cash','2026-04-13 08:45:27');
 
 /*Table structure for table `t_tarif` */
 
@@ -240,14 +319,12 @@ CREATE TABLE `t_tarif` (
   `jenis_kendaraan` varchar(255) DEFAULT NULL,
   `tarif_per_jam` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_tarif` */
 
 insert  into `t_tarif`(`id`,`jenis_kendaraan`,`tarif_per_jam`) values 
-(1,'Mobil',20000),
-(2,'Motor',10000),
-(8,'Truk',500000);
+(11,'Motor',10000);
 
 /*Table structure for table `t_transaksi` */
 
@@ -263,11 +340,12 @@ CREATE TABLE `t_transaksi` (
   `durasi_menit` int DEFAULT NULL,
   `durasi` varchar(255) DEFAULT NULL,
   `biaya_total` int DEFAULT NULL,
+  `shift` enum('pagi','siang','malam') DEFAULT NULL,
   `status` enum('parkir','selesai','keluar') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `id_user` int DEFAULT NULL,
   `id_area` int DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=67 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=75 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `t_transaksi` */
 
@@ -282,20 +360,21 @@ CREATE TABLE `users` (
   `email_verified_at` timestamp NULL DEFAULT NULL,
   `password` varchar(255) NOT NULL,
   `role` enum('admin','petugas','owner') DEFAULT NULL,
+  `shift` enum('pagi','siang','malam') CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci DEFAULT NULL,
   `status` enum('aktif','nonaktif') DEFAULT NULL,
   `remember_token` varchar(100) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `users_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=58 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 /*Data for the table `users` */
 
-insert  into `users`(`id`,`name`,`email`,`email_verified_at`,`password`,`role`,`status`,`remember_token`,`created_at`,`updated_at`) values 
-(1,'Adi','admin@ukk2026.com',NULL,'$2y$12$9o7Yx4YAM8oDF38m4a/21uZguWSRNz.XQJDGtAy/PyzTX65js7xAS','admin','aktif',NULL,'2026-03-16 00:57:13','2026-04-08 13:04:00'),
-(2,'Petugas','petugas@ukk2026.com',NULL,'$2y$12$JnNsCtzK/27urJfPO366nOHwCiKlOhX48h5168nYsaPEukKXpJfLW','petugas','aktif',NULL,'2026-03-16 01:09:47','2026-04-07 09:21:11'),
-(4,'Owner','owner@ukk2026.com',NULL,'$2y$12$co.FeBPUHJRPO0RySod6Lep7Ijt7XVfD2X00grfPVAjPTh4fhUhX6','owner','aktif',NULL,'2026-03-16 01:25:07','2026-04-07 09:21:34');
+insert  into `users`(`id`,`name`,`email`,`email_verified_at`,`password`,`role`,`shift`,`status`,`remember_token`,`created_at`,`updated_at`) values 
+(31,'admin','admin@ukk2026.com',NULL,'$2y$12$8Umj4LYNa6CwkJRcuXuXKubS0EDYv8s3R57EaOiEG0MEQCDC5Dl0C','admin',NULL,'aktif',NULL,'2026-04-10 11:03:44','2026-04-13 11:58:58'),
+(40,'Owner','owner@ukk2026.com',NULL,'$2y$12$sPhoVp7Gp3bDPUZv4li18.sruD7IUFhbAysgRNz/KD1ivLq0GLWKK','owner',NULL,'aktif',NULL,'2026-04-12 15:07:34','2026-04-13 11:58:49'),
+(41,'Petugas','petugas@ukk2026.com',NULL,'$2y$12$oQpUjQqKy8lCKyKgktsde.vqE97Petjx3Fr/onzeAa446oUwmDk3q','petugas','pagi','aktif',NULL,'2026-04-12 15:16:29','2026-04-13 11:58:40');
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
 /*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;

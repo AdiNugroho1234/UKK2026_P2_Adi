@@ -9,11 +9,16 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-
     public function index()
     {
-        $users = User::all();
-        return view('User.user', compact('users'));
+        // 🔥 update status petugas setiap load halaman (simple real-time tanpa scheduler)
+        $this->updateStatusShiftPetugas();
+
+        $admin = User::where('role', 'admin')->get();
+        $petugas = User::where('role', 'petugas')->get();
+        $owner = User::where('role', 'owner')->get();
+
+        return view('User.user', compact('admin', 'petugas', 'owner'));
     }
 
     public function create()
@@ -24,7 +29,7 @@ class UserController extends Controller
 
     public function edit($id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         return view('User.create', compact('user'));
     }
 
@@ -33,13 +38,9 @@ class UserController extends Controller
         $user = User::find($id);
 
         if ($user) {
-
-            // 🔥 SIMPAN NAMA DULU (biar ga hilang setelah delete)
             $nama = $user->name;
-
             $user->delete();
 
-            // 🔥 LOG
             $this->logAktivitas('Hapus user: ' . $nama);
         }
 
@@ -48,12 +49,32 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'password' => 'required',
+            'role' => 'required',
+            'shift' => 'required_if:role,petugas',
+            'status' => 'required_if:role,admin,owner'
+        ]);
+
+        if ($request->role == 'petugas') {
+            $shift = $request->shift;
+
+            // status sementara, nanti akan di-update otomatis oleh system shift
+            $status = $this->checkShift($shift);
+        } else {
+            $shift = null;
+            $status = 'aktif'; // admin & owner selalu aktif
+        }
+
         User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
             'role' => $request->role,
-            'status' => $request->status
+            'status' => $status,
+            'shift' => $shift
         ]);
 
         $this->logAktivitas('Tambah user: ' . $request->name);
@@ -63,12 +84,29 @@ class UserController extends Controller
 
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
+
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'role' => 'required',
+            'shift' => 'required_if:role,petugas',
+            'status' => 'required_if:role,admin,owner'
+        ]);
 
         $user->name = $request->name;
         $user->email = $request->email;
         $user->role = $request->role;
-        $user->status = $request->status;
+
+        if ($request->role == 'petugas') {
+            $user->shift = $request->shift;
+
+            // jangan manual, nanti di-handle system shift
+            $user->status = $this->checkShift($request->shift);
+        } else {
+            $user->shift = null;
+            $user->status = 'aktif';
+        }
 
         if ($request->password) {
             $user->password = Hash::make($request->password);
@@ -76,11 +114,64 @@ class UserController extends Controller
 
         $user->save();
 
-        // 🔥 LOG
         $this->logAktivitas('Edit user: ' . $user->name);
 
         return redirect()->route('user');
     }
+
+    // =========================
+    // 🔥 SHIFT SYSTEM CORE
+    // =========================
+
+    public function updateStatusShiftPetugas()
+    {
+        $jam = now()->format('H:i');
+
+        $petugas = User::where('role', 'petugas')->get();
+
+        foreach ($petugas as $user) {
+
+            if ($user->shift == 'pagi') {
+                $user->status = ($jam >= '06:00' && $jam < '14:00')
+                    ? 'aktif' : 'nonaktif';
+            }
+
+            if ($user->shift == 'siang') {
+                $user->status = ($jam >= '14:00' && $jam < '22:00')
+                    ? 'aktif' : 'nonaktif';
+            }
+
+            if ($user->shift == 'malam') {
+                $user->status = ($jam >= '22:00' || $jam < '06:00')
+                    ? 'aktif' : 'nonaktif';
+            }
+
+            $user->save();
+        }
+    }
+
+    public function checkShift($shift)
+    {
+        $jam = now()->format('H:i');
+
+        if ($shift == 'pagi') {
+            return ($jam >= '06:00' && $jam < '14:00') ? 'aktif' : 'nonaktif';
+        }
+
+        if ($shift == 'siang') {
+            return ($jam >= '14:00' && $jam < '22:00') ? 'aktif' : 'nonaktif';
+        }
+
+        if ($shift == 'malam') {
+            return ($jam >= '22:00' || $jam < '06:00') ? 'aktif' : 'nonaktif';
+        }
+
+        return 'nonaktif';
+    }
+
+    // =========================
+    // LOG AKTIVITAS
+    // =========================
 
     public function logAktivitas($text)
     {

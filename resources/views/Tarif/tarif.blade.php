@@ -2,83 +2,35 @@
 
 @section('content')
 
-<style>
-    .card-modern {
-        background: #ffffff;
-        border-radius: 12px;
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
-        padding: 25px;
-    }
-
-    .table-modern thead {
-        background: #6f42c1;
-        color: white;
-    }
-
-    .table-modern th {
-        padding: 14px;
-        font-weight: 600;
-    }
-
-    .table-modern td {
-        padding: 14px;
-        vertical-align: middle;
-    }
-
-    .table-modern tbody tr {
-        transition: 0.2s;
-    }
-
-    .table-modern tbody tr:hover {
-        background: #f5f3ff;
-    }
-
-    .btn-purple {
-        background: #6f42c1;
-        color: white;
-        border: none;
-        padding: 7px 16px;
-        border-radius: 6px;
-    }
-
-    .btn-purple:hover {
-        background: #5a35a5;
-        color: white;
-    }
-
-    .price-box {
-        background: #f4f0ff;
-        color: #6f42c1;
-        padding: 8px 14px;
-        border-radius: 20px;
-        font-weight: 600;
-        display: inline-block;
-    }
-
-    .action-btn {
-        border-radius: 6px;
-        padding: 5px 12px;
-        font-size: 13px;
-    }
-</style>
-
 <div class="container-fluid">
 
     <div class="card-modern">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <!-- HEADER -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
 
-            <h4 style="color:#6f42c1;font-weight:600">
+            <h4 style="color:#6f42c1;font-weight:600;margin:0;">
                 Data Tarif Parkir
             </h4>
 
-            <a href="{{ route('Tarif.create') }}" class="btn-purple">
-                + Tambah Tarif
-            </a>
+            <div class="d-flex gap-2">
+
+                <!-- PRINT -->
+                <button onclick="printTable()" class="btn-purple">
+                    <i class="bi bi-printer"></i>
+                </button>
+
+                <!-- TAMBAH -->
+                <a href="{{ route('Tarif.create') }}" class="btn-purple">
+                    + Tambah Tarif
+                </a>
+
+            </div>
 
         </div>
 
-        <div class="table-responsive">
+        <!-- TABLE -->
+        <div class="table-responsive" id="printArea">
 
             <table class="table table-modern">
 
@@ -87,7 +39,7 @@
                         <th>No</th>
                         <th>Jenis Kendaraan</th>
                         <th>Tarif</th>
-                        <th>Aksi</th>
+                        <th class="no-print">Aksi</th>
                     </tr>
                 </thead>
 
@@ -104,23 +56,23 @@
                         </td>
 
                         <td>
-
                             <span class="price-box">
                                 Rp {{ number_format($item->tarif_per_jam,0,',','.') }}
                             </span>
-
                         </td>
 
-                        <td>
-
-                            <div class="d-flex gap-2">
+                        <!-- AKSI -->
+                        <td class="no-print text-center align-middle">
+                            <div class="d-flex justify-content-center align-items-center gap-2">
 
                                 <a href="{{ url('Tarif/create?id=' . $item->id) }}"
                                     class="btn btn-warning action-btn text-white">
                                     Edit
                                 </a>
 
-                                <form action="{{ route('Tarif.destroy',$item->id) }}" method="POST"
+                                <form action="{{ route('Tarif.destroy',$item->id) }}"
+                                    method="POST"
+                                    class="d-inline"
                                     onsubmit="return confirm('Yakin ingin menghapus tarif ini?')">
 
                                     @csrf
@@ -133,7 +85,6 @@
                                 </form>
 
                             </div>
-
                         </td>
 
                     </tr>
@@ -157,5 +108,56 @@
     </div>
 
 </div>
+
+<script>
+    function printTable() {
+        let content = document.getElementById('printArea').innerHTML;
+
+        let win = window.open('', '', 'width=900,height=700');
+
+        win.document.write(`
+            <html>
+            <head>
+                <title>Print Tarif</title>
+                <style>
+                    body { font-family: Arial; }
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 10px;
+                        text-align: center;
+                    }
+
+                    th {
+                        background: #6f42c1;
+                        color: white;
+                    }
+
+                    /* 🔥 HILANGKAN KOLOM AKSI */
+                    th.no-print,
+                    td.no-print {
+                        display: none;
+                    }
+                </style>
+            </head>
+            <body>
+
+                <h3 style="text-align:center;">Data Tarif Parkir</h3>
+
+                ${content}
+
+            </body>
+            </html>
+        `);
+
+        win.document.close();
+        win.print();
+    }
+</script>
 
 @endsection

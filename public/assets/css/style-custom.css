@@ -1,0 +1,153 @@
+.card-modern {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+}
+
+.table-modern thead {
+    background: #6f42c1;
+    color: white;
+}
+
+.table-modern th,
+.table-modern td {
+    padding: 14px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-modern tbody tr:hover {
+    background: #f5f3ff;
+}
+
+.btn-purple {
+    background: #6f42c1;
+    color: white;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+}
+
+.btn-purple:hover {
+    background: #5a35a5;
+}
+
+.action-btn {
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-size: 13px;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+.card-modern {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    padding: 25px;
+    margin-bottom: 20px;
+}
+
+.table-modern {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table-modern thead {
+    background: #6f42c1;
+    color: white;
+}
+
+.table-modern th,
+.table-modern td {
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table-modern tbody tr:hover {
+    background: #f3efff;
+}
+
+.btn-purple {
+    background: #6f42c1;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.btn-purple:hover {
+    background: #5936a2;
+}
+
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.aktif {
+    background: #e6f9f0;
+    color: #00a65a;
+}
+
+.nonaktif {
+    background: #fde8e8;
+    color: #dc3545;
+}
+
+.aksi-btn {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+.btn-purple {
+    background: #6f42c1;
+    color: white;
+    border: none;
+    padding: 7px 16px;
+    border-radius: 6px;
+}
+
+.btn-purple:hover {
+    background: #5a35a5;
+    color: white;
+}
+
+.price-box {
+    background: #f4f0ff;
+    color: #6f42c1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.action-btn {
+    min-width: 70px;
+    text-align: center;
+}
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}

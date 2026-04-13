@@ -42,7 +42,7 @@
         <div class="mb-3">
             <label>Role</label>
 
-            <select name="role" class="form-control">
+            <select name="role" class="form-control" id="roleSelect">
 
                 <option value="admin"
                     {{ ($user->role ?? '')=='admin'?'selected':'' }}>
@@ -63,21 +63,23 @@
 
         </div>
 
+        <!-- SHIFT -->
+        <div class="mb-3" id="shiftBox">
+            <label>Shift</label>
+            <select class="form-control" id="shiftSelect">
+                <option value="">-- Pilih Shift --</option>
+                <option value="pagi" {{ ($user->shift ?? '')=='pagi'?'selected':'' }}>Pagi</option>
+                <option value="siang" {{ ($user->shift ?? '')=='siang'?'selected':'' }}>Siang</option>
+                <option value="malam" {{ ($user->shift ?? '')=='malam'?'selected':'' }}>Malam</option>
+            </select>
+        </div>
+
         <div class="mb-3">
             <label>Status</label>
 
-            <select name="status" class="form-control">
-
-                <option value="aktif"
-                    {{ ($user->status ?? '')=='aktif'?'selected':'' }}>
-                    Aktif
-                </option>
-
-                <option value="nonaktif"
-                    {{ ($user->status ?? '')=='nonaktif'?'selected':'' }}>
-                    Nonaktif
-                </option>
-
+            <select id="statusSelect" name="status" class="form-control">
+                <option value="aktif">Aktif</option>
+                <option value="nonaktif">Nonaktif</option>
             </select>
 
         </div>
